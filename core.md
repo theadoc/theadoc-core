@@ -27,10 +27,16 @@ A published fact or skill can use `key:<namespace>:<local-key>`. To form the nam
 
 Mint a fresh lowercase, hyphenated UUIDv4 for each personal note, personal fact or skill, and individual learning event. Two independently created notes remain distinct even when their text matches. Two occurrences remain distinct even with the same activity, targets and millisecond timestamp. Save the event ID at creation and reuse it for retries or imports of that same event. [UUIDv4 specification](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4)
 
+Mint a fresh UUIDv4 for each new annotation, question, entity, claim, flashcard and task. Preserve the ID when editing or copying that same record between apps. An entity's display name can change independently of its identity. Two entity records with the same display name have separate identities if their UUIDs differ.
+
 ## Scope
 
 Keep topics and artifacts lean enough that auto-collapse is useful. Bibliographic entries, citation keys, edition details and reconciliation belong to specialist apps. Multiple entries can refer to one artifact. Distinguish a topic used for navigation, a set used for counting, and evidence about a fact or skill. Exploring a visualization can be meaningful without earning a score.
 
-In v1 an event records UTC epoch milliseconds, its source app and app-local activity, and one or more typed targets. A topic target supplies context. Attempts target at least one fact or skill. A supplied score is a number from 0 to 1 for the whole attempt. Omit it for unscored interactions. Zero is an observed score. Apps own sets, aggregation and interpretation.
+An event records UTC epoch milliseconds, its source app and app-local activity, and one or more typed targets. A topic target supplies context. Attempts target at least one fact or skill. A supplied score is a number from 0 to 1 for the whole attempt. Omit it for unscored interactions. Zero is an observed score. Apps own sets, aggregation and interpretation.
 
 A note can refer to stored image bytes by attachment UUID and image media type. Keep that UUID stable when moving or syncing the attachment. Apps own the bytes and the mapping from UUID to storage. [Example records](examples/v1/records.json)
+
+An annotation points to one record and can include a human-readable locator such as a page number. A question can name sources that opened it or answered it. To record an activity occurrence as a source, reference its learning event. The event's `origin` identifies the activity within its app. Merely listing a question among an event's targets describes what the event addressed. The question's `openedBy` and `answeredBy` fields express the source's role.
+
+A claim can attribute its assertion to entities and cite supporting records. A flashcard has a front and back and can target facts. A task gives an instruction and a checkable outcome and can target skills. Apps own inbox workflow, review history and scheduler state, including FSRS parameters and due dates. [Additional examples](examples/v2/records.json)
