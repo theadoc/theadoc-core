@@ -104,7 +104,8 @@ def main():
 
     schemas = {
         (path.parent.name, path.stem): read_json(path)
-        for path in ROOT.glob("*/v[0-9]*.json")
+        for directory in (ROOT / "common", ROOT / "gestalts")
+        for path in directory.rglob("v[0-9]*.json")
     }
     for schema in schemas.values():
         Draft202012Validator.check_schema(schema)
