@@ -5,26 +5,27 @@ import re
 import unicodedata
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 RECORD_VERSIONS = {
-    "annotation": "v1",
+    "annotation": "v2",
     "artifact": "v2",
-    "claim": "v1",
+    "claim": "v2",
     "entity": "v1",
-    "fact": "v2",
-    "flashcard": "v1",
-    "learning-event": "v2",
-    "note": "v3",
-    "question": "v1",
-    "skill": "v1",
-    "task": "v1",
+    "fact": "v3",
+    "flashcard": "v2",
+    "learning-event": "v3",
+    "note": "v4",
+    "question": "v2",
+    "skill": "v2",
+    "task": "v2",
     "topic": "v1",
 }
+RECORD_COMMON = "v3"
 REFERENCE_ARRAYS = {
     "claim": ("attributedTo", "supportingReferences"),
     "fact": ("basedOn",),
@@ -55,6 +56,12 @@ def name_id(name):
         raise ValueError("A normalized name must be nonempty")
     folded = unicodedata.normalize("NFC", name.casefold())
     return "name:" + folded.encode("utf-8").hex()
+
+
+def check_key(record_id):
+    # The schema pattern cannot express normalization, so validators check it.
+    if record_id.startswith("key:") and unicodedata.normalize("NFC", record_id) != record_id:
+        raise ValueError(f"Key {record_id!r} is not in NFC")
 
 
 def record_references(record):
@@ -121,6 +128,9 @@ def main():
     def validate(record, version=None):
         kind, record_id = identity(record)
         validators[kind, version or RECORD_VERSIONS[kind]].validate(record)
+        check_key(record_id)
+        for reference in record_references(record):
+            check_key(reference["id"])
         if kind in {"topic", "artifact"} and record_id != name_id(record["name"]):
             raise ValueError(f"{kind} {record_id} does not match its name")
 
@@ -130,6 +140,7 @@ def main():
     records = original_records + read_json(EXAMPLES / "v2" / "records.json")
     records += read_json(EXAMPLES / "v3" / "records.json")
     records += read_json(EXAMPLES / "v4" / "records.json")
+    records += read_json(EXAMPLES / "v5" / "records.json")
     for record in records:
         validate(record)
     if {record["kind"] for record in records} != RECORD_VERSIONS.keys():
@@ -153,10 +164,19 @@ def main():
         for reference in record_references(record):
             resolve(reference)
 
-    reference_validator = validators["common", "v2"].evolve(
-        schema={"$ref": "https://thia.example/gestalts/common/v2.json#/$defs/recordReference"}
+    common = RECORD_COMMON
+    reference_validator = validators["common", common].evolve(
+        schema={"$ref": f"https://thia.example/gestalts/common/{common}.json#/$defs/recordReference"}
     )
     validate_desktop(records, resolve, reference_validator.validate)
+
+    for record_id in read_json(EXAMPLES / "v5" / "invalid-keys.json")["ids"]:
+        fact = {"kind": "fact", "id": record_id, "statement": "Rejected key"}
+        try:
+            validate(fact)
+        except (ValueError, ValidationError):
+            continue
+        raise ValueError(f"Expected key {record_id!r} to be rejected")
 
     vectors = read_json(EXAMPLES / "v1" / "identity.json")
     for relation, pairs in vectors.items():

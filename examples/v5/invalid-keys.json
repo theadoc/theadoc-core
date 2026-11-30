@@ -1,0 +1,14 @@
+{
+  "description": "Fact ids that every validator must reject. The schema pattern rejects all but the NFD key, which fails the NFC check.",
+  "ids": [
+    "key:org.example.words:word/ita/perché/recognize",
+    "key:org.example.words:word/ita/per ché/recognize",
+    "key:org.example.words:word/heb/‮שלום/recognize",
+    "key:org.example.words:word/ita/a/b/recognize/",
+    "key:org.example.words:word//recognize",
+    "key:org.example.words:word/../recognize",
+    "key:org.example.words:word/ita/x​y",
+    "key:org.example.words:word/ita/a:b",
+    "key:Org.example.words:word/ita/casa"
+  ]
+}

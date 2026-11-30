@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "fact",
+    "id": "key:org.example.words:word/ita/perché/recognize",
+    "statement": "Recognize the Italian word \"perché\" when reading."
+  },
+  {
+    "kind": "fact",
+    "id": "key:org.example.words:word/arz/عامل/recognize",
+    "statement": "Recognize the Egyptian Arabic word \"عامل\" when reading."
+  },
+  {
+    "kind": "fact",
+    "id": "key:org.example.words:word/fas/می‌خواهم/recognize",
+    "statement": "Recognize the Persian word \"می‌خواهم\" when reading. The zero-width non-joiner belongs to the spelling."
+  },
+  {
+    "kind": "fact",
+    "id": "key:org.example.words:word/deu/Haus/recognize",
+    "statement": "Recognize the German word \"Haus\" when reading. Keys keep their case."
+  },
+  {
+    "kind": "skill",
+    "id": "key:org.example.words:reading/ita/sentence-comprehension",
+    "name": "Understand Italian sentences when reading"
+  },
+  {
+    "kind": "learning-event",
+    "id": "0b6d1f4e-7c2a-4e59-8f31-2a9c5d7e1b40",
+    "type": "attempt",
+    "occurredAtMs": 1795996800000,
+    "origin": { "app": "org.example.words", "activity": "reading/ita/sentence/4711" },
+    "targets": [{ "kind": "fact", "id": "key:org.example.words:word/ita/perché/recognize" }],
+    "score": 0
+  }
+]
