@@ -1,6 +1,6 @@
-# Shared Gestalts
+# theadoc-core
 
-Gestalter apps share schemas for notes, topics, artifacts, and annotations. Apps own their UI, persistence, and additional record shapes. Compare a record's `(kind, id)` pair to determine its identity.
+theadoc apps share schemas for notes, topics, artifacts, and annotations. Apps own their UI, persistence, and additional record shapes. Compare a record's `(kind, id)` pair to determine its identity.
 
 ## Topics and artifacts
 
