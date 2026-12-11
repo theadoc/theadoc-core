@@ -14,7 +14,7 @@ Assign a lowercase hyphenated UUIDv4 to each new note or annotation. Preserve th
 
 ## Cards
 
-Assign a lowercase hyphenated UUIDv4 to each new card and never change it: learning events refer to it. A card has a Markdown `front` and `back`. Apps show Markdown they can't render as written. A card can be `suspended` (hidden from review, history kept), carry `tags` (a deck is a tag), name the things it practises in `about` as learning-signal refs such as `vie-word:xin chào`, and link `related` records, such as the artifact of the view that provided it. A card stores no schedule.
+Assign a lowercase hyphenated UUIDv4 to each new card and never change it: learning events refer to it. Each side of a card is Markdown (`front`, `back`), an image (`frontImage`, `backImage`), or both, the image shown above the text. Apps show Markdown they can't render as written, and show images, SVG included, as images, never inline as markup. When apps sync through Olymp, a card's files hold its front image, then its back image, those it has. A card can be `suspended` (hidden from review, history kept), carry `tags` (a deck is a tag), name the things it practises in `about` as learning-signal refs such as `vie-word:xin chào`, and link `related` records, such as the artifact of the view that provided it. A card stores no schedule.
 
 ## Learning events
 

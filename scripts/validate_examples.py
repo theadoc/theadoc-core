@@ -14,7 +14,7 @@ EXAMPLES = ROOT / "examples"
 RECORD_VERSIONS = {
     "annotation": "v2",
     "artifact": "v3",
-    "card": "v1",
+    "card": "v2",
     "learningEvent": "v1",
     "note": "v4",
     "topic": "v1",
