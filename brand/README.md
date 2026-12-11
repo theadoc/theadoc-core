@@ -13,7 +13,7 @@ Wordmarks are stroked in `currentColor`, so they take the text colour where they
 | `theadoc.svg`, `theadoc-stacked.svg` | theadoc header, loading screens |
 | `theadoc-schule.svg`, `theadoc-schule-stacked.svg` | schule header, sign-in |
 | `theadoc-desktop.svg`, `theadoc-mobile.svg` | app headers, with their device mark |
-| `favicon.svg`, `favicon-schule.svg` (+ 180 px PNG) | "t" and "ts" tiles for browsers and home screens |
+| `favicon.svg` (+ 180, 192, 512 px PNGs), `favicon-schule.svg` (+ 180 px PNG) | "t" and "ts" tiles for browsers, home screens and the installed web app |
 | `icon-desktop.svg` (+ PNGs), `icon-mobile.svg` | app icons: a "t" on the device |
 | `launcher_foreground.xml`, `wordmark_mobile.xml` | Android vector drawables |
 

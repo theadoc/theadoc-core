@@ -29,7 +29,7 @@ write('favicon.svg', tile('t', { background: green, color: paper }));
 write('favicon-schule.svg', tile('ts', { background: green, color: paper, scale: 1.1, label: 'theadoc schule' }));
 write('icon-mobile.svg', deviceIcon('phone', 't', { color: paper, ink: green }));
 write('icon-desktop.svg', deviceIcon('laptop', 't', { color: paper, ink: green }));
-png('favicon', 180);
+for (const size of [180, 192, 512]) png('favicon', size);
 png('favicon-schule', 180);
 for (const size of [64, 128, 256, 512]) png('icon-desktop', size);
 
